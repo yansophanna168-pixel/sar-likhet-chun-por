@@ -86,7 +86,26 @@
       font-family: 'Battambang', sans-serif;
       font-size: 13px;
     }
-    textarea { resize: vertical; min-height: 70px; line-height: 1.6; }
+    textarea { resize: vertical; min-height: 68px; line-height: 1.6; }
+
+    /* ប៊ូតុងប្តូរពណ៌ក្រដាស */
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .color-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'Battambang', sans-serif;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .color-btn.active { border-color: #ffffff; transform: scale(1.04); }
 
     .preview-wrapper {
       background: #2b1800;
@@ -106,6 +125,7 @@
       overflow: hidden;
       background: #b45309;
       box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+      --text-scale: 1;
     }
 
     .card-bg {
@@ -116,9 +136,10 @@
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
+      transition: filter 0.25s ease;
     }
 
-    /* ប្រអប់ដាក់រូបថត — ទម្លាក់ចុះឱ្យចំកណ្តាលស៊ុមប្រាក់ */
+    /* ប្រអប់ដាក់រូបថត — តម្រឹមចំស៊ុមប្រាក់ */
     .photo-slot {
       position: absolute;
       top: 29.8%;
@@ -140,49 +161,49 @@
     }
     .photo-placeholder {
       color: #fde68a;
-      font-size: 11px;
+      font-size: 10px;
       text-align: center;
       padding: 6px;
       line-height: 1.4;
     }
 
-    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ */
+    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ — ទំហំតូចល្មមស្អាត */
     .gold-text {
       position: absolute;
-      left: 8%;
-      right: 8%;
+      left: 10%;
+      right: 10%;
       text-align: center;
       font-family: 'Moul', serif;
       color: #fef08a;
-      -webkit-text-stroke: 0.4px #451a03;
+      -webkit-text-stroke: 0.3px #451a03;
       text-shadow:
-        0 1.5px 0 #451a03,
-        0 2px 5px rgba(0, 0, 0, 0.7),
-        0 0 8px rgba(254, 240, 138, 0.35);
+        0 1px 0 #451a03,
+        0 2px 4px rgba(0, 0, 0, 0.7),
+        0 0 6px rgba(254, 240, 138, 0.3);
       z-index: 3;
       pointer-events: none;
     }
 
-    /* ពាក្យបួងសួងខាងលើ — កែឱ្យតូចល្មម មិនប៉ះស៊ុមលើ */
+    /* ពាក្យបួងសួងខាងលើ */
     #outTop {
-      top: 5.5%;
-      font-size: clamp(9px, 1.95vw, 11.8px);
-      line-height: 1.7;
+      top: 6%;
+      font-size: calc(clamp(7.5px, 1.55vw, 9.6px) * var(--text-scale));
+      line-height: 1.75;
     }
 
-    /* តំបន់អត្ថបទខាងក្រោម — លើកឱ្យផុតពីស៊ុមក្បាច់មាសខាងក្រោម */
+    /* តំបន់អត្ថបទខាងក្រោម */
     .bottom-text-area {
       position: absolute;
       top: 60.5%;
-      left: 8.5%;
-      right: 8.5%;
-      bottom: 8.5%;
+      left: 10.5%;
+      right: 10.5%;
+      bottom: 9%;
       z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 3px;
+      gap: 2.5px;
       text-align: center;
       pointer-events: none;
     }
@@ -190,12 +211,12 @@
       position: static;
       width: 100%;
     }
-    #outRecipient { font-size: clamp(10.5px, 2.3vw, 14px); line-height: 1.6; }
-    #outOccasion  { font-size: clamp(9.5px, 2.1vw, 12.5px); line-height: 1.6; color: #fde047; }
-    #outMsg1      { font-size: clamp(7.5px, 1.6vw, 9.4px); line-height: 1.65; color: #fef9c3; }
-    #outMidName   { font-size: clamp(8.5px, 1.85vw, 11px); line-height: 1.6; }
-    #outMsg2      { font-size: clamp(7.5px, 1.6vw, 9.4px); line-height: 1.65; color: #fef9c3; }
-    #outSender    { font-size: clamp(8.5px, 1.85vw, 11px); line-height: 1.6; margin-top: auto; }
+    #outRecipient { font-size: calc(clamp(9px, 1.85vw, 11.5px) * var(--text-scale)); line-height: 1.65; }
+    #outOccasion  { font-size: calc(clamp(8px, 1.7vw, 10.5px) * var(--text-scale)); line-height: 1.65; color: #fde047; }
+    #outMsg1      { font-size: calc(clamp(6.2px, 1.25vw, 7.6px) * var(--text-scale)); line-height: 1.7; color: #fef9c3; }
+    #outMidName   { font-size: calc(clamp(7px, 1.45vw, 8.8px) * var(--text-scale)); line-height: 1.65; }
+    #outMsg2      { font-size: calc(clamp(6.2px, 1.25vw, 7.6px) * var(--text-scale)); line-height: 1.7; color: #fef9c3; }
+    #outSender    { font-size: calc(clamp(7.2px, 1.45vw, 9px) * var(--text-scale)); line-height: 1.65; margin-top: auto; }
   </style>
 </head>
 <body>
@@ -210,6 +231,22 @@
 
   <main class="workspace">
     <section class="controls">
+      <div class="control-group">
+        <label>ប្តូរពណ៌ក្រដាស</label>
+        <div class="color-row">
+          <button class="color-btn active" style="background:#d97706;" onclick="setBgColor('none', this)">មាស</button>
+          <button class="color-btn" style="background:#991b1b;" onclick="setBgColor('hue-rotate(-38deg) saturate(1.45) brightness(0.88)', this)">ក្រហម</button>
+          <button class="color-btn" style="background:#1e3a8a;" onclick="setBgColor('hue-rotate(190deg) saturate(1.3) brightness(0.88)', this)">ខៀវ</button>
+          <button class="color-btn" style="background:#065f46;" onclick="setBgColor('hue-rotate(95deg) saturate(1.2) brightness(0.86)', this)">បៃតង</button>
+          <button class="color-btn" style="background:#6b21a8;" onclick="setBgColor('hue-rotate(255deg) saturate(1.25) brightness(0.88)', this)">ស្វាយ</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>សារ៉េទំហំអក្សរ (តូច ↔ ធំ)</label>
+        <input type="range" id="textScaleRange" min="0.7" max="1.35" step="0.05" value="1">
+      </div>
+
       <div class="control-group">
         <label>បញ្ចូលរូបថត (ចំស៊ុមប្រាក់កណ្តាល)</label>
         <input type="file" id="photoInput" accept="image/*">
@@ -279,6 +316,21 @@
   </main>
 
   <script>
+    const cardCanvas = document.getElementById('cardCanvas');
+    const cardBg = document.getElementById('cardBg');
+
+    // មុខងារប្តូរពណ៌ក្រដាស
+    function setBgColor(filterValue, btn) {
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cardBg.style.filter = filterValue;
+    }
+
+    // មុខងារសារ៉េទំហំអក្សរ
+    document.getElementById('textScaleRange').addEventListener('input', e => {
+      cardCanvas.style.setProperty('--text-scale', e.target.value);
+    });
+
     const bindLine = (inId, outId) => {
       document.getElementById(inId).addEventListener('input', e => {
         document.getElementById(outId).innerHTML = e.target.value.replace(/\n/g, '<br>');
@@ -296,7 +348,7 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => { document.getElementById('cardBg').src = ev.target.result; };
+      reader.onload = ev => { cardBg.src = ev.target.result; };
       reader.readAsDataURL(file);
     });
 
@@ -343,8 +395,7 @@
     }
 
     async function downloadCard() {
-      const card = document.getElementById('cardCanvas');
-      const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+      const canvas = await html2canvas(cardCanvas, { scale: 3, useCORS: true });
       const link = document.createElement('a');
       link.download = 'sar-likhet-chun-por-2027.png';
       link.href = canvas.toDataURL('image/png');
