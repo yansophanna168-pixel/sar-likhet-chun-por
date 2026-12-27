@@ -86,9 +86,8 @@
       font-family: 'Battambang', sans-serif;
       font-size: 13px;
     }
-    textarea { resize: vertical; min-height: 68px; line-height: 1.6; }
+    textarea { resize: vertical; min-height: 60px; line-height: 1.6; }
 
-    /* ប៊ូតុងប្តូរពណ៌ក្រដាស */
     .color-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -171,36 +170,57 @@
       font-weight: 700;
     }
 
-    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ */
-    .gold-text {
+    /* ពុម្ពអក្សរមាសភ្លឺ 3D */
+    .gold-3d {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      text-align: center;
+      font-family: 'Moul', serif;
+      background: linear-gradient(180deg, #fffbe6 0%, #fde047 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 #451a03) drop-shadow(0 3px 6px rgba(0,0,0,0.85));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* អក្សរសាមញ្ញពណ៌ស-លឿងភ្លឺច្បាស់ */
+    .gold-plain {
       position: absolute;
       left: 8%;
       right: 8%;
       text-align: center;
       font-family: 'Moul', serif;
-      color: #fef08a;
-      -webkit-text-stroke: 0.3px #451a03;
+      color: #fef9c3;
       text-shadow:
-        0 1px 0 #451a03,
-        0 2px 4px rgba(0, 0, 0, 0.8),
-        0 0 6px rgba(254, 240, 138, 0.3);
+        0 1.5px 0 #022c22,
+        0 2px 6px rgba(0, 0, 0, 0.9),
+        0 0 8px rgba(254, 240, 138, 0.45);
       z-index: 3;
       pointer-events: none;
     }
 
-    /* ពាក្យបួងសួងខាងលើ */
-    #outTop {
-      top: 4.5%;
-      font-size: calc(clamp(7px, 1.45vw, 9px) * var(--text-scale));
+    /* ចំណងជើងធំខាងលើ */
+    #outTitle {
+      top: 3.2%;
+      font-size: calc(clamp(16px, 3.6vw, 24px) * var(--text-scale));
+      line-height: 1.5;
+    }
+
+    /* ពាក្យបួងសួងក្រោមចំណងជើង */
+    #outSubTitle {
+      top: 10.6%;
+      font-size: calc(clamp(7.5px, 1.55vw, 10px) * var(--text-scale));
       line-height: 1.75;
     }
 
-    /* នាមអ្នកទទួល — ដាក់ចំប្រអប់ស្លាកមាសក្រោមស៊ុមរូបថត */
-    #outRecipient {
+    /* ស្លាកមាសក្រោមស៊ុមរូបថត */
+    #outBadge {
       top: 47.4%;
       left: 29%;
       right: 29%;
-      font-size: calc(clamp(6.8px, 1.35vw, 8.6px) * var(--text-scale));
+      font-size: calc(clamp(6.8px, 1.38vw, 8.8px) * var(--text-scale));
       line-height: 1.6;
       color: #fef08a;
       white-space: nowrap;
@@ -208,31 +228,54 @@
       text-overflow: ellipsis;
     }
 
-    /* តំបន់អត្ថបទខាងក្រោម (ចន្លោះខាងក្រោម Happy New Year និងលើផ្កាឈូក) */
-    .bottom-text-area {
-      position: absolute;
+    /* ឃ្លាឆ្នាំ ២០២៦ - ២០២៧ លើអក្សរ Happy New Year */
+    #outYear {
+      top: 52.8%;
+      font-size: calc(clamp(14px, 3.1vw, 21px) * var(--text-scale));
+      line-height: 1.5;
+    }
+
+    /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year */
+    #outMessage {
       top: 64.5%;
       left: 16%;
       right: 16%;
-      bottom: 16%;
+      font-size: calc(clamp(8.2px, 1.65vw, 10.8px) * var(--text-scale));
+      line-height: 1.75;
+      color: #fef9c3;
+    }
+
+    /* ពាក្យជូនពរ និងឈ្មោះអ្នកជូនពរខាងក្រោមផ្កាឈូក */
+    .footer-area {
+      position: absolute;
+      top: 86.2%;
+      left: 15%;
+      right: 15%;
       z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 3px;
-      text-align: center;
+      gap: 2px;
       pointer-events: none;
     }
-    .bottom-text-area .gold-text {
+    .footer-area .gold-3d,
+    .footer-area .gold-plain {
       position: static;
       width: 100%;
     }
-    #outOccasion  { font-size: calc(clamp(7.5px, 1.5vw, 9.5px) * var(--text-scale)); line-height: 1.6; color: #fde047; }
-    #outMsg1      { font-size: calc(clamp(5.6px, 1.1vw, 6.8px) * var(--text-scale)); line-height: 1.65; color: #fef9c3; }
-    #outMidName   { font-size: calc(clamp(6px, 1.2vw, 7.2px) * var(--text-scale)); line-height: 1.6; }
-    #outMsg2      { font-size: calc(clamp(5.6px, 1.1vw, 6.8px) * var(--text-scale)); line-height: 1.65; color: #fef9c3; }
-    #outSender    { font-size: calc(clamp(6.8px, 1.35vw, 8.2px) * var(--text-scale)); line-height: 1.6; margin-top: auto; }
+    #outFooterWish {
+      font-size: calc(clamp(8.5px, 1.75vw, 11.2px) * var(--text-scale));
+      line-height: 1.6;
+    }
+    #outSenderName {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: calc(clamp(12px, 2.3vw, 16px) * var(--text-scale));
+      color: #fde047;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+      line-height: 1.3;
+    }
   </style>
 </head>
 <body>
@@ -240,7 +283,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>សារលិខិតជូនពរ</h1>
-      <p>ទម្រង់ចូលឆ្នាំសកល (IMG_2489.png)</p>
+      <p>ទម្រង់អក្សរ ពណ៌ និងឃ្លាថ្មី (IMG_2489.png)</p>
     </div>
     <button class="btn-download" onclick="downloadCard()">⬇ ទាញយករូបភាព PNG</button>
   </header>
@@ -260,7 +303,7 @@
 
       <div class="control-group">
         <label>សារ៉េទំហំអក្សរ (តូច ↔ ធំ)</label>
-        <input type="range" id="textScaleRange" min="0.7" max="1.35" step="0.05" value="1">
+        <input type="range" id="textScaleRange" min="0.7" max="1.3" step="0.05" value="1">
       </div>
 
       <div class="control-group">
@@ -275,36 +318,39 @@
         <label>ប្តូរផ្ទាំងពុម្ព (បើចង់ប្តូររូបថ្មី)</label>
         <input type="file" id="bgInput" accept="image/*">
       </div>
+
       <div class="control-group">
-        <label>ពាក្យបួងសួងខាងលើ</label>
-        <textarea id="inTop">សូមបួងសួងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក
-សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ មហាប្រសើរ
-ជូនចំពោះ</textarea>
+        <label>ចំណងជើងធំខាងលើ</label>
+        <input type="text" id="inTitle" value="សួស្តីឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ">
       </div>
       <div class="control-group">
-        <label>នាម និងតួនាទីអ្នកទទួល (ក្នុងប្រអប់មាស)</label>
-        <input type="text" id="inRecipient" value="ឯកឧត្តម / លោកជំទាវ .......">
+        <label>ពាក្យបួងសួងក្រោមចំណងជើង</label>
+        <textarea id="inSubTitle">សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ
+ជូនចំពោះលោកអ្នក និងក្រុមគ្រួសារ</textarea>
       </div>
       <div class="control-group">
-        <label>ឱកាសបុណ្យ</label>
-        <input type="text" id="inOccasion" value="ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧">
+        <label>អក្សរក្នុងស្លាកមាស</label>
+        <input type="text" id="inBadge" value="ជូនពរដោយសេចក្តីគោរព">
       </div>
       <div class="control-group">
-        <label>ខ្លឹមសារសារជូនពរទី ១</label>
-        <textarea id="inMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</textarea>
+        <label>ឃ្លាឆ្នាំ (លើ Happy New Year)</label>
+        <input type="text" id="inYear" value="ឆ្នាំ២០២៦ ឈាន ឆ្នាំ២០២៧">
       </div>
       <div class="control-group">
-        <label>បន្ទាត់បញ្ជាក់កណ្តាល</label>
-        <input type="text" id="inMidName" value="យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន">
+        <label>ខ្លឹមសារសារជូនពរ (ក្រោម Happy New Year)</label>
+        <textarea id="inMessage">សូមជូនពរឱ្យលោកអ្នក និងគ្រួសារ មានសុខភាពល្អ
+មានសំណាងល្អគ្រប់ពេលវេលា
+ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ
+សូមឱ្យឆ្នាំថ្មី ឆ្នាំ២០២៧ នាំមកនូវសេចក្តីសុខ
+សុភមង្គល និងវិបុលភាពជានិច្ច!</textarea>
       </div>
       <div class="control-group">
-        <label>ខ្លឹមសារសារជូនពរទី ២</label>
-        <textarea id="inMsg2">និងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយពុទ្ធពរទាំងបួនប្រការគឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។</textarea>
+        <label>ឃ្លាជូនពរខាងក្រោមផ្កាឈូក</label>
+        <input type="text" id="inFooterWish" value="ដោយក្តីគោរព និងស្រឡាញ់">
       </div>
       <div class="control-group">
-        <label>គោរពជូនពរពី</label>
-        <textarea id="inSender">គោរពជូនពរពី
-នាម គោត្តនាម និងតួនាទី</textarea>
+        <label>ឈ្មោះអ្នកជូនពរ</label>
+        <input type="text" id="inSenderName" value="- Yan Sophanna -">
       </div>
     </section>
 
@@ -312,21 +358,22 @@
       <div class="card-canvas" id="cardCanvas">
         <img src="IMG_2489.png" class="card-bg" id="cardBg" alt="ផ្ទាំងពុម្ព">
 
-        <div class="gold-text" id="outTop">សូមបួងសួងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក<br>សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ មហាប្រសើរ<br>ជូនចំពោះ</div>
+        <div class="gold-3d" id="outTitle">សួស្តីឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ</div>
+        <div class="gold-plain" id="outSubTitle">សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ<br>ជូនចំពោះលោកអ្នក និងក្រុមគ្រួសារ</div>
 
         <div class="photo-slot" id="photoSlot">
           <div class="photo-placeholder" id="photoPlaceholder">ចុច «បញ្ចូលរូបថត»<br>នៅខាងលើ</div>
           <img id="previewImg" style="display:none;" alt="រូបថត">
         </div>
 
-        <div class="gold-text" id="outRecipient">ឯកឧត្តម / លោកជំទាវ .......</div>
+        <div class="gold-plain" id="outBadge">ជូនពរដោយសេចក្តីគោរព</div>
+        <div class="gold-3d" id="outYear">ឆ្នាំ២០២៦ ឈាន ឆ្នាំ២០២៧</div>
 
-        <div class="bottom-text-area">
-          <div class="gold-text" id="outOccasion">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧</div>
-          <div class="gold-text" id="outMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</div>
-          <div class="gold-text" id="outMidName">យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន</div>
-          <div class="gold-text" id="outMsg2">និងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយពុទ្ធពរទាំងបួនប្រការគឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។</div>
-          <div class="gold-text" id="outSender">គោរពជូនពរពី<br>នាម គោត្តនាម និងតួនាទី</div>
+        <div class="gold-plain" id="outMessage">សូមជូនពរឱ្យលោកអ្នក និងគ្រួសារ មានសុខភាពល្អ<br>មានសំណាងល្អគ្រប់ពេលវេលា<br>ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ<br>សូមឱ្យឆ្នាំថ្មី ឆ្នាំ២០២៧ នាំមកនូវសេចក្តីសុខ<br>សុភមង្គល និងវិបុលភាពជានិច្ច!</div>
+
+        <div class="footer-area">
+          <div class="gold-3d" id="outFooterWish">ដោយក្តីគោរព និងស្រឡាញ់</div>
+          <div id="outSenderName">- Yan Sophanna -</div>
         </div>
       </div>
     </section>
@@ -336,14 +383,12 @@
     const cardCanvas = document.getElementById('cardCanvas');
     const cardBg = document.getElementById('cardBg');
 
-    // មុខងារប្តូរពណ៌ក្រដាស
     function setBgColor(filterValue, btn) {
       document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       cardBg.style.filter = filterValue;
     }
 
-    // មុខងារសារ៉េទំហំអក្សរ
     document.getElementById('textScaleRange').addEventListener('input', e => {
       cardCanvas.style.setProperty('--text-scale', e.target.value);
     });
@@ -353,13 +398,13 @@
         document.getElementById(outId).innerHTML = e.target.value.replace(/\n/g, '<br>');
       });
     };
-    bindLine('inTop', 'outTop');
-    bindLine('inRecipient', 'outRecipient');
-    bindLine('inOccasion', 'outOccasion');
-    bindLine('inMsg1', 'outMsg1');
-    bindLine('inMidName', 'outMidName');
-    bindLine('inMsg2', 'outMsg2');
-    bindLine('inSender', 'outSender');
+    bindLine('inTitle', 'outTitle');
+    bindLine('inSubTitle', 'outSubTitle');
+    bindLine('inBadge', 'outBadge');
+    bindLine('inYear', 'outYear');
+    bindLine('inMessage', 'outMessage');
+    bindLine('inFooterWish', 'outFooterWish');
+    bindLine('inSenderName', 'outSenderName');
 
     document.getElementById('bgInput').addEventListener('change', e => {
       const file = e.target.files[0];
