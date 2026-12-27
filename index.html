@@ -160,12 +160,11 @@
       transition: filter 0.25s ease;
     }
 
-    /* ប្រអប់ដាក់រូបថត — រាងមូលតម្រឹមចំស៊ុមមាសកណ្តាល */
+    /* ប្រអប់ដាក់រូបថត — កែមកប្រើ left: 35.6% ដើម្បីកុំឲ្យរំកិលពេលទាញយក */
     .photo-slot {
       position: absolute;
       top: 20.5%;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 35.6%;
       width: 28.8%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
@@ -192,17 +191,20 @@
       font-weight: 700;
     }
 
-    /* ពុម្ពអក្សរមាសភ្លឺ 3D */
+    /* ពុម្ពអក្សរមាស 3D — ប្រើ color & text-shadow ដើម្បីកុំឲ្យចេញរបារពណ៌លឿង */
     .gold-3d {
       position: absolute;
       left: 6%;
       right: 6%;
       text-align: center;
       font-family: 'Moul', serif;
-      background: linear-gradient(180deg, #fffbe6 0%, #fde047 45%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 0 #451a03) drop-shadow(0 3px 6px rgba(0,0,0,0.85));
+      color: #fde047;
+      -webkit-text-stroke: 0.4px #78350f;
+      text-shadow:
+        0 1px 0 #92400e,
+        0 2px 0 #451a03,
+        0 3px 6px rgba(0, 0, 0, 0.9),
+        0 0 10px rgba(253, 224, 71, 0.45);
       z-index: 3;
       pointer-events: none;
     }
@@ -536,11 +538,31 @@
     }
 
     async function downloadCard() {
-      const canvas = await html2canvas(cardCanvas, { scale: 3, useCORS: true });
-      const link = document.createElement('a');
-      link.download = 'sar-likhet-chun-por-2027.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      await document.fonts.ready;
+
+      // លាក់អក្សរ placeholder បណ្តោះអាសន្នពេលទាញយក
+      const ph = document.getElementById('photoPlaceholder');
+      const prevDisplay = ph.style.display;
+      ph.style.display = 'none';
+
+      try {
+        const canvas = await html2canvas(cardCanvas, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#064e3b'
+        });
+        const link = document.createElement('a');
+        link.download = 'sar-likhet-chun-por-2027.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('មិនអាចទាញយកបានទេ! សូមចុច «ប្តូរផ្ទាំងពុម្ព» ហើយជ្រើសរើសរូប IMG_2489.png ពីទូរស័ព្ទម្តងទៀត រួចសាកទាញយកម្តងទៀត។');
+      } finally {
+        if (previewImg.style.display === 'none') {
+          ph.style.display = prevDisplay || 'block';
+        }
+      }
     }
   </script>
 </body>
