@@ -10,7 +10,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Battambang', sans-serif;
-      background: #1a0f00;
+      background: #022c22;
       color: #fef3c7;
       min-height: 100vh;
       display: flex;
@@ -23,7 +23,7 @@
     .app-header {
       width: 100%;
       max-width: 980px;
-      background: #2b1800;
+      background: #064e3b;
       border: 1.5px solid rgba(251, 191, 36, 0.45);
       border-radius: 16px;
       padding: 14px 20px;
@@ -43,7 +43,7 @@
 
     .btn-download {
       background: linear-gradient(135deg, #f59e0b, #fde047);
-      color: #451a03;
+      color: #022c22;
       border: none;
       padding: 10px 22px;
       border-radius: 10px;
@@ -66,7 +66,7 @@
     }
 
     .controls {
-      background: #2b1800;
+      background: #064e3b;
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 16px;
       padding: 16px;
@@ -78,8 +78,8 @@
     label { font-size: 13px; color: #fde68a; font-weight: 700; }
     input[type="text"], textarea {
       width: 100%;
-      background: #1a0f00;
-      border: 1px solid #78350f;
+      background: #022c22;
+      border: 1px solid #047857;
       color: #fef3c7;
       border-radius: 8px;
       padding: 8px 10px;
@@ -108,7 +108,7 @@
     .color-btn.active { border-color: #ffffff; transform: scale(1.04); }
 
     .preview-wrapper {
-      background: #2b1800;
+      background: #064e3b;
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 16px;
       padding: 14px;
@@ -116,14 +116,14 @@
       justify-content: center;
     }
 
-    /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2466.png */
+    /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2489.png */
     .card-canvas {
       width: 100%;
       max-width: 540px;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 5;
       position: relative;
       overflow: hidden;
-      background: #b45309;
+      background: #064e3b;
       box-shadow: 0 20px 50px rgba(0,0,0,0.75);
       --text-scale: 1;
     }
@@ -139,18 +139,21 @@
       transition: filter 0.25s ease;
     }
 
-    /* ប្រអប់ដាក់រូបថត — តម្រឹមចំស៊ុមប្រាក់ */
+    /* ប្រអប់ដាក់រូបថត — រាងមូលតម្រឹមចំស៊ុមមាសកណ្តាល */
     .photo-slot {
       position: absolute;
-      top: 29.8%;
-      left: 31.2%;
-      width: 37.6%;
-      height: 27.6%;
+      top: 20.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28.8%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
       overflow: hidden;
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #e5e7eb;
     }
     .photo-slot img {
       width: 100%;
@@ -160,25 +163,26 @@
       user-select: none;
     }
     .photo-placeholder {
-      color: #fde68a;
+      color: #374151;
       font-size: 10px;
       text-align: center;
       padding: 6px;
       line-height: 1.4;
+      font-weight: 700;
     }
 
-    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ — ទំហំតូចល្មមស្អាត */
+    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ */
     .gold-text {
       position: absolute;
-      left: 10%;
-      right: 10%;
+      left: 8%;
+      right: 8%;
       text-align: center;
       font-family: 'Moul', serif;
       color: #fef08a;
       -webkit-text-stroke: 0.3px #451a03;
       text-shadow:
         0 1px 0 #451a03,
-        0 2px 4px rgba(0, 0, 0, 0.7),
+        0 2px 4px rgba(0, 0, 0, 0.8),
         0 0 6px rgba(254, 240, 138, 0.3);
       z-index: 3;
       pointer-events: none;
@@ -186,24 +190,37 @@
 
     /* ពាក្យបួងសួងខាងលើ */
     #outTop {
-      top: 6%;
-      font-size: calc(clamp(7.5px, 1.55vw, 9.6px) * var(--text-scale));
+      top: 4.5%;
+      font-size: calc(clamp(7px, 1.45vw, 9px) * var(--text-scale));
       line-height: 1.75;
     }
 
-    /* តំបន់អត្ថបទខាងក្រោម */
+    /* នាមអ្នកទទួល — ដាក់ចំប្រអប់ស្លាកមាសក្រោមស៊ុមរូបថត */
+    #outRecipient {
+      top: 47.4%;
+      left: 29%;
+      right: 29%;
+      font-size: calc(clamp(6.8px, 1.35vw, 8.6px) * var(--text-scale));
+      line-height: 1.6;
+      color: #fef08a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* តំបន់អត្ថបទខាងក្រោម (ចន្លោះខាងក្រោម Happy New Year និងលើផ្កាឈូក) */
     .bottom-text-area {
       position: absolute;
-      top: 60.5%;
-      left: 10.5%;
-      right: 10.5%;
-      bottom: 9%;
+      top: 64.5%;
+      left: 16%;
+      right: 16%;
+      bottom: 16%;
       z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 2.5px;
+      gap: 3px;
       text-align: center;
       pointer-events: none;
     }
@@ -211,12 +228,11 @@
       position: static;
       width: 100%;
     }
-    #outRecipient { font-size: calc(clamp(9px, 1.85vw, 11.5px) * var(--text-scale)); line-height: 1.65; }
-    #outOccasion  { font-size: calc(clamp(8px, 1.7vw, 10.5px) * var(--text-scale)); line-height: 1.65; color: #fde047; }
-    #outMsg1      { font-size: calc(clamp(6.2px, 1.25vw, 7.6px) * var(--text-scale)); line-height: 1.7; color: #fef9c3; }
-    #outMidName   { font-size: calc(clamp(7px, 1.45vw, 8.8px) * var(--text-scale)); line-height: 1.65; }
-    #outMsg2      { font-size: calc(clamp(6.2px, 1.25vw, 7.6px) * var(--text-scale)); line-height: 1.7; color: #fef9c3; }
-    #outSender    { font-size: calc(clamp(7.2px, 1.45vw, 9px) * var(--text-scale)); line-height: 1.65; margin-top: auto; }
+    #outOccasion  { font-size: calc(clamp(7.5px, 1.5vw, 9.5px) * var(--text-scale)); line-height: 1.6; color: #fde047; }
+    #outMsg1      { font-size: calc(clamp(5.6px, 1.1vw, 6.8px) * var(--text-scale)); line-height: 1.65; color: #fef9c3; }
+    #outMidName   { font-size: calc(clamp(6px, 1.2vw, 7.2px) * var(--text-scale)); line-height: 1.6; }
+    #outMsg2      { font-size: calc(clamp(5.6px, 1.1vw, 6.8px) * var(--text-scale)); line-height: 1.65; color: #fef9c3; }
+    #outSender    { font-size: calc(clamp(6.8px, 1.35vw, 8.2px) * var(--text-scale)); line-height: 1.6; margin-top: auto; }
   </style>
 </head>
 <body>
@@ -224,7 +240,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>សារលិខិតជូនពរ</h1>
-      <p>ទម្រង់ចូលឆ្នាំសកល (IMG_2466.png)</p>
+      <p>ទម្រង់ចូលឆ្នាំសកល (IMG_2489.png)</p>
     </div>
     <button class="btn-download" onclick="downloadCard()">⬇ ទាញយករូបភាព PNG</button>
   </header>
@@ -234,11 +250,11 @@
       <div class="control-group">
         <label>ប្តូរពណ៌ក្រដាស</label>
         <div class="color-row">
-          <button class="color-btn active" style="background:#d97706;" onclick="setBgColor('none', this)">មាស</button>
-          <button class="color-btn" style="background:#991b1b;" onclick="setBgColor('hue-rotate(-38deg) saturate(1.45) brightness(0.88)', this)">ក្រហម</button>
-          <button class="color-btn" style="background:#1e3a8a;" onclick="setBgColor('hue-rotate(190deg) saturate(1.3) brightness(0.88)', this)">ខៀវ</button>
-          <button class="color-btn" style="background:#065f46;" onclick="setBgColor('hue-rotate(95deg) saturate(1.2) brightness(0.86)', this)">បៃតង</button>
-          <button class="color-btn" style="background:#6b21a8;" onclick="setBgColor('hue-rotate(255deg) saturate(1.25) brightness(0.88)', this)">ស្វាយ</button>
+          <button class="color-btn active" style="background:#065f46;" onclick="setBgColor('none', this)">បៃតង</button>
+          <button class="color-btn" style="background:#991b1b;" onclick="setBgColor('hue-rotate(-135deg) saturate(1.4) brightness(0.95)', this)">ក្រហម</button>
+          <button class="color-btn" style="background:#1e3a8a;" onclick="setBgColor('hue-rotate(95deg) saturate(1.3) brightness(0.92)', this)">ខៀវ</button>
+          <button class="color-btn" style="background:#6b21a8;" onclick="setBgColor('hue-rotate(160deg) saturate(1.25) brightness(0.92)', this)">ស្វាយ</button>
+          <button class="color-btn" style="background:#d97706;" onclick="setBgColor('hue-rotate(-95deg) saturate(1.2) brightness(1.05)', this)">មាស</button>
         </div>
       </div>
 
@@ -248,7 +264,7 @@
       </div>
 
       <div class="control-group">
-        <label>បញ្ចូលរូបថត (ចំស៊ុមប្រាក់កណ្តាល)</label>
+        <label>បញ្ចូលរូបថត (ចំស៊ុមមាសមូលកណ្តាល)</label>
         <input type="file" id="photoInput" accept="image/*">
       </div>
       <div class="control-group">
@@ -266,8 +282,8 @@
 ជូនចំពោះ</textarea>
       </div>
       <div class="control-group">
-        <label>នាម និងតួនាទីអ្នកទទួល</label>
-        <input type="text" id="inRecipient" value="ឯកឧត្តម / លោកជំទាវ ........................">
+        <label>នាម និងតួនាទីអ្នកទទួល (ក្នុងប្រអប់មាស)</label>
+        <input type="text" id="inRecipient" value="ឯកឧត្តម / លោកជំទាវ .......">
       </div>
       <div class="control-group">
         <label>ឱកាសបុណ្យ</label>
@@ -294,7 +310,7 @@
 
     <section class="preview-wrapper">
       <div class="card-canvas" id="cardCanvas">
-        <img src="IMG_2466.png" class="card-bg" id="cardBg" alt="ផ្ទាំងពុម្ព">
+        <img src="IMG_2489.png" class="card-bg" id="cardBg" alt="ផ្ទាំងពុម្ព">
 
         <div class="gold-text" id="outTop">សូមបួងសួងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក<br>សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ មហាប្រសើរ<br>ជូនចំពោះ</div>
 
@@ -303,8 +319,9 @@
           <img id="previewImg" style="display:none;" alt="រូបថត">
         </div>
 
+        <div class="gold-text" id="outRecipient">ឯកឧត្តម / លោកជំទាវ .......</div>
+
         <div class="bottom-text-area">
-          <div class="gold-text" id="outRecipient">ឯកឧត្តម / លោកជំទាវ ........................</div>
           <div class="gold-text" id="outOccasion">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧</div>
           <div class="gold-text" id="outMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</div>
           <div class="gold-text" id="outMidName">យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន</div>
