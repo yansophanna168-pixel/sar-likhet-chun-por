@@ -33,18 +33,6 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #d97706, #fde047);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      color: #451a03;
-    }
     .brand h1 {
       font-family: 'Moul', serif;
       font-size: 18px;
@@ -63,7 +51,6 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
 
     .workspace {
@@ -99,122 +86,52 @@
       font-family: 'Battambang', sans-serif;
       font-size: 13px;
     }
-    textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+    textarea { resize: vertical; min-height: 70px; line-height: 1.6; }
 
     .preview-wrapper {
       background: #2b1800;
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: center;
-      overflow-x: auto;
     }
 
-    /* ប័ណ្ណពណ៌មាស-ទឹកក្រូច បែបរស្មី */
+    /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2466.png */
     .card-canvas {
       width: 100%;
       max-width: 540px;
-      aspect-ratio: 3 / 4.15;
-      background:
-        repeating-conic-gradient(
-          from 0deg at 50% 28%,
-          rgba(255, 235, 130, 0.16) 0deg 4deg,
-          transparent 4deg 10deg
-        ),
-        radial-gradient(circle at 50% 28%, #fde047 0%, #f59e0b 32%, #b45309 68%, #78350f 100%);
+      aspect-ratio: 3 / 4;
       position: relative;
-      padding: 20px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      border: 6px solid #fbbf24;
-      outline: 3px solid #92400e;
-      outline-offset: -9px;
+      overflow: hidden;
+      background: #b45309;
       box-shadow: 0 20px 50px rgba(0,0,0,0.75);
-      overflow: hidden;
     }
 
-    /* ពន្លឺភ្លឺផ្លេក */
-    .sparkle {
+    .card-bg {
       position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, #fde047 40%, transparent 70%);
-      pointer-events: none;
-      opacity: 0.75;
-    }
-
-    /* ក្បាច់ជ្រុងទាំង ៤ */
-    .corner {
-      position: absolute;
-      width: 56px;
-      height: 56px;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .c-tl { top: 8px; left: 8px; }
-    .c-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .c-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .c-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
-
-    /* អក្សរមូលពណ៌មាសមានគែមត្នោតខ្មៅ */
-    .gold-text {
-      font-family: 'Moul', serif;
-      color: #fef08a;
-      -webkit-text-stroke: 0.55px #451a03;
-      text-shadow:
-        0 1.5px 0 #451a03,
-        0 3px 6px rgba(0, 0, 0, 0.55),
-        0 0 10px rgba(254, 240, 138, 0.5);
-      z-index: 4;
-    }
-
-    .top-wish {
-      font-size: clamp(11px, 2.3vw, 13.5px);
-      line-height: 1.75;
-      padding: 0 14px;
-    }
-
-    /* ជួររូបថត និងទេវតាបាចផ្កាសងខាង */
-    .center-stage {
+      inset: 0;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      position: relative;
-      z-index: 4;
-      margin: 4px 0;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .angel-svg {
-      width: 22%;
-      max-width: 96px;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
-      flex-shrink: 0;
-    }
-    .angel-right { transform: scaleX(-1); }
-
-    /* ស៊ុមរូបថតការ៉េក្បាច់ប្រាក់-មាស */
-    .photo-frame {
-      width: 44%;
-      aspect-ratio: 1 / 1.04;
-      border: 6px solid #e5e7eb;
-      outline: 2.5px solid #92400e;
-      box-shadow:
-        0 0 0 4px #fbbf24,
-        0 8px 24px rgba(0, 0, 0, 0.6),
-        inset 0 0 12px rgba(0,0,0,0.4);
-      background: rgba(69, 26, 3, 0.55);
+    /* ប្រអប់ដាក់រូបថត ចំស៊ុមប្រាក់កណ្តាល */
+    .photo-slot {
+      position: absolute;
+      top: 19.5%;
+      left: 31%;
+      width: 38%;
+      height: 28%;
       overflow: hidden;
-      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .photo-frame img {
+    .photo-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -224,73 +141,84 @@
     .photo-placeholder {
       color: #fde68a;
       font-size: 11px;
-      padding: 8px;
-      line-height: 1.5;
+      text-align: center;
+      padding: 6px;
+      line-height: 1.4;
     }
 
-    /* ផ្នែកអត្ថបទខាងក្រោម */
-    .body-section {
-      width: 100%;
-      padding: 0 10px;
+    /* អក្សរមូលពណ៌មាសគែមត្នោតខ្មៅ */
+    .gold-text {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      text-align: center;
+      font-family: 'Moul', serif;
+      color: #fef08a;
+      -webkit-text-stroke: 0.45px #451a03;
+      text-shadow:
+        0 1.5px 0 #451a03,
+        0 3px 6px rgba(0, 0, 0, 0.65),
+        0 0 8px rgba(254, 240, 138, 0.4);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    #outTop {
+      top: 4%;
+      font-size: clamp(9.5px, 2.2vw, 13px);
+      line-height: 1.75;
+    }
+
+    .bottom-text-area {
+      position: absolute;
+      top: 52%;
+      left: 7.5%;
+      right: 7.5%;
+      bottom: 5%;
+      z-index: 3;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       gap: 4px;
-      z-index: 4;
+      text-align: center;
+      pointer-events: none;
     }
-
-    .recipient-title {
-      font-size: clamp(13px, 2.8vw, 17px);
-      line-height: 1.7;
-      color: #fef08a;
+    .bottom-text-area .gold-text {
+      position: static;
+      width: 100%;
     }
-    .occasion-title {
-      font-size: clamp(12px, 2.5vw, 15px);
-      line-height: 1.7;
-      color: #fde047;
-    }
-    .main-message {
-      font-size: clamp(9.5px, 2vw, 11.8px);
-      line-height: 1.8;
-      color: #fef9c3;
-      word-wrap: break-word;
-    }
-    .highlight-name {
-      font-size: clamp(12px, 2.4vw, 14.5px);
-      line-height: 1.7;
-      color: #fef08a;
-      margin: 2px 0;
-    }
-    .sender-box {
-      margin-top: 4px;
-      font-size: clamp(10.5px, 2.2vw, 12.5px);
-      line-height: 1.7;
-      color: #fef08a;
-    }
+    #outRecipient { font-size: clamp(11px, 2.6vw, 15.5px); line-height: 1.65; }
+    #outOccasion  { font-size: clamp(10px, 2.3vw, 14px); line-height: 1.65; color: #fde047; }
+    #outMsg1      { font-size: clamp(8.2px, 1.85vw, 10.5px); line-height: 1.75; color: #fef9c3; }
+    #outMidName   { font-size: clamp(10px, 2.2vw, 12.8px); line-height: 1.65; }
+    #outMsg2      { font-size: clamp(8.2px, 1.85vw, 10.5px); line-height: 1.7; color: #fef9c3; }
+    #outSender    { font-size: clamp(9.5px, 2.1vw, 12px); line-height: 1.65; margin-top: auto; }
   </style>
 </head>
 <body>
 
   <header class="app-header">
     <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div>
-        <h1>សារលិខិតជូនពរ</h1>
-        <p>ទម្រង់ពណ៌មាស-ទឹកក្រូច ប្រពៃណីខ្មែរ</p>
-      </div>
+      <h1>សារលិខិតជូនពរ</h1>
+      <p>ទម្រង់ចូលឆ្នាំសកល (IMG_2466.png)</p>
     </div>
     <button class="btn-download" onclick="downloadCard()">⬇ ទាញយករូបភាព PNG</button>
   </header>
 
   <main class="workspace">
-    <!-- ផ្ទាំងកែប្រែ -->
     <section class="controls">
       <div class="control-group">
-        <label>បញ្ចូលរូបថត (ចំកណ្ដាលស៊ុម)</label>
+        <label>បញ្ចូលរូបថត (ចំស៊ុមប្រាក់កណ្តាល)</label>
         <input type="file" id="photoInput" accept="image/*">
       </div>
       <div class="control-group">
         <label>ពង្រីក / បង្រួមរូបថត</label>
         <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1">
+      </div>
+      <div class="control-group">
+        <label>ប្តូរផ្ទាំងពុម្ព (បើចង់ប្តូររូបថ្មី)</label>
+        <input type="file" id="bgInput" accept="image/*">
       </div>
       <div class="control-group">
         <label>ពាក្យបួងសួងខាងលើ</label>
@@ -311,7 +239,7 @@
         <textarea id="inMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</textarea>
       </div>
       <div class="control-group">
-        <label>ឈ្មោះបញ្ជាក់បន្ថែម (កណ្ដាល)</label>
+        <label>បន្ទាត់បញ្ជាក់កណ្តាល</label>
         <input type="text" id="inMidName" value="យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន">
       </div>
       <div class="control-group">
@@ -325,80 +253,24 @@
       </div>
     </section>
 
-    <!-- ផ្ទាំងបង្ហាញផ្ទាល់ -->
     <section class="preview-wrapper">
       <div class="card-canvas" id="cardCanvas">
-        <!-- ពន្លឺភ្លឺផ្លេក -->
-        <div class="sparkle" style="top:18%; left:10%; width:38px; height:38px;"></div>
-        <div class="sparkle" style="top:22%; right:12%; width:34px; height:34px;"></div>
-        <div class="sparkle" style="bottom:32%; left:6%; width:46px; height:46px;"></div>
-        <div class="sparkle" style="bottom:18%; right:8%; width:36px; height:36px;"></div>
+        <img src="IMG_2466.png" class="card-bg" id="cardBg" alt="ផ្ទាំងពុម្ព">
 
-        <!-- ក្បាច់ជ្រុងទាំង ៤ -->
-        <svg class="corner c-tl" viewBox="0 0 60 60" fill="#fde047" stroke="#78350f" stroke-width="1">
-          <path d="M4,56 Q4,18 18,10 Q32,4 56,4 L48,14 Q28,16 18,24 Q14,34 12,48 Z"/>
-          <circle cx="14" cy="14" r="4" fill="#fef9c3"/>
-        </svg>
-        <svg class="corner c-tr" viewBox="0 0 60 60" fill="#fde047" stroke="#78350f" stroke-width="1">
-          <path d="M4,56 Q4,18 18,10 Q32,4 56,4 L48,14 Q28,16 18,24 Q14,34 12,48 Z"/>
-          <circle cx="14" cy="14" r="4" fill="#fef9c3"/>
-        </svg>
-        <svg class="corner c-bl" viewBox="0 0 60 60" fill="#fde047" stroke="#78350f" stroke-width="1">
-          <path d="M4,56 Q4,18 18,10 Q32,4 56,4 L48,14 Q28,16 18,24 Q14,34 12,48 Z"/>
-          <circle cx="14" cy="14" r="4" fill="#fef9c3"/>
-        </svg>
-        <svg class="corner c-br" viewBox="0 0 60 60" fill="#fde047" stroke="#78350f" stroke-width="1">
-          <path d="M4,56 Q4,18 18,10 Q32,4 56,4 L48,14 Q28,16 18,24 Q14,34 12,48 Z"/>
-          <circle cx="14" cy="14" r="4" fill="#fef9c3"/>
-        </svg>
+        <div class="gold-text" id="outTop">សូមបួងសួងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក<br>សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ មហាប្រសើរ<br>ជូនចំពោះ</div>
 
-        <!-- ពាក្យបួងសួងខាងលើ -->
-        <div class="gold-text top-wish" id="outTop">សូមបួងសួងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក<br>សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ មហាប្រសើរ<br>ជូនចំពោះ</div>
-
-        <!-- ទេវតាបាចផ្កាសងខាង និងស៊ុមរូបថតការ៉េ -->
-        <div class="center-stage">
-          <svg class="angel-svg" viewBox="0 0 120 150">
-            <path d="M58,6 L64,28 L52,28 Z" fill="#fde047" stroke="#78350f" stroke-width="1"/>
-            <circle cx="58" cy="36" r="9" fill="#fed7aa" stroke="#78350f" stroke-width="1"/>
-            <path d="M48,46 L68,46 L72,78 L44,78 Z" fill="#f97316" stroke="#78350f" stroke-width="1"/>
-            <path d="M44,78 L72,78 L86,112 Q60,104 34,112 Z" fill="#dc2626" stroke="#78350f" stroke-width="1"/>
-            <path d="M46,50 Q28,42 22,56" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-            <path d="M70,50 Q88,42 94,56" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="18" cy="64" r="3" fill="#fef08a"/>
-            <circle cx="26" cy="70" r="2.5" fill="#fbcfe8"/>
-            <circle cx="100" cy="64" r="3" fill="#fef08a"/>
-            <circle cx="92" cy="70" r="2.5" fill="#fbcfe8"/>
-            <circle cx="96" cy="78" r="2.5" fill="#fef08a"/>
-          </svg>
-
-          <div class="photo-frame" id="photoFrame">
-            <div class="photo-placeholder" id="photoPlaceholder">ចុច «បញ្ចូលរូបថត»<br>នៅផ្ទាំងខាងឆ្វេង</div>
-            <img id="previewImg" style="display:none;" alt="រូបថត">
-          </div>
-
-          <svg class="angel-svg angel-right" viewBox="0 0 120 150">
-            <path d="M58,6 L64,28 L52,28 Z" fill="#fde047" stroke="#78350f" stroke-width="1"/>
-            <circle cx="58" cy="36" r="9" fill="#fed7aa" stroke="#78350f" stroke-width="1"/>
-            <path d="M48,46 L68,46 L72,78 L44,78 Z" fill="#f97316" stroke="#78350f" stroke-width="1"/>
-            <path d="M44,78 L72,78 L86,112 Q60,104 34,112 Z" fill="#dc2626" stroke="#78350f" stroke-width="1"/>
-            <path d="M46,50 Q28,42 22,56" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-            <path d="M70,50 Q88,42 94,56" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="18" cy="64" r="3" fill="#fef08a"/>
-            <circle cx="26" cy="70" r="2.5" fill="#fbcfe8"/>
-            <circle cx="100" cy="64" r="3" fill="#fef08a"/>
-            <circle cx="92" cy="70" r="2.5" fill="#fbcfe8"/>
-            <circle cx="96" cy="78" r="2.5" fill="#fef08a"/>
-          </svg>
+        <div class="photo-slot" id="photoSlot">
+          <div class="photo-placeholder" id="photoPlaceholder">ចុច «បញ្ចូលរូបថត»<br>នៅខាងលើ</div>
+          <img id="previewImg" style="display:none;" alt="រូបថត">
         </div>
 
-        <!-- ផ្នែកខ្លឹមសារខាងក្រោម -->
-        <div class="body-section">
-          <div class="gold-text recipient-title" id="outRecipient">ឯកឧត្តម / លោកជំទាវ ........................</div>
-          <div class="gold-text occasion-title" id="outOccasion">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧</div>
-          <div class="gold-text main-message" id="outMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</div>
-          <div class="gold-text highlight-name" id="outMidName">យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន</div>
-          <div class="gold-text main-message" id="outMsg2">និងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយពុទ្ធពរទាំងបួនប្រការគឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។</div>
-          <div class="gold-text sender-box" id="outSender">គោរពជូនពរពី<br>នាម គោត្តនាម និងតួនាទី</div>
+        <div class="bottom-text-area">
+          <div class="gold-text" id="outRecipient">ឯកឧត្តម / លោកជំទាវ ........................</div>
+          <div class="gold-text" id="outOccasion">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧</div>
+          <div class="gold-text" id="outMsg1">សូមគោរពជូនពរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ អាយុយឺនយូរ កម្លាំងខ្លាំងក្លា ប្រាជ្ញាឈ្លាសវៃ និងសូមទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀត ក្នុងបុព្វហេតុជាតិមាតុភូមិ ប្រកបដោយការអភិវឌ្ឍន៍រីកចម្រើនជានិច្ចនិរន្តរ៍តរៀងទៅ។</div>
+          <div class="gold-text" id="outMidName">យើងខ្ញុំសូមបួងសួងដល់គុណព្រះរតនត្រ័យវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមប្រសិទ្ធពរជ័យ សិរីមង្គលជូន</div>
+          <div class="gold-text" id="outMsg2">និងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយពុទ្ធពរទាំងបួនប្រការគឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។</div>
+          <div class="gold-text" id="outSender">គោរពជូនពរពី<br>នាម គោត្តនាម និងតួនាទី</div>
         </div>
       </div>
     </section>
@@ -417,6 +289,14 @@
     bindLine('inMidName', 'outMidName');
     bindLine('inMsg2', 'outMsg2');
     bindLine('inSender', 'outSender');
+
+    document.getElementById('bgInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('cardBg').src = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
 
     const previewImg = document.getElementById('previewImg');
     const placeholder = document.getElementById('photoPlaceholder');
