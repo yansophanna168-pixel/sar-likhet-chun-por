@@ -57,7 +57,7 @@
       width: 100%;
       max-width: 980px;
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -72,9 +72,18 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      max-height: 85vh;
+      overflow-y: auto;
     }
-    .control-group { display: flex; flex-direction: column; gap: 4px; }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.2);
+    }
+    .control-group:last-child { border-bottom: none; }
     label { font-size: 13px; color: #fde68a; font-weight: 700; }
     input[type="text"], textarea {
       width: 100%;
@@ -82,11 +91,22 @@
       border: 1px solid #047857;
       color: #fef3c7;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-family: 'Battambang', sans-serif;
       font-size: 13px;
     }
-    textarea { resize: vertical; min-height: 60px; line-height: 1.6; }
+    textarea { resize: vertical; min-height: 58px; line-height: 1.5; }
+
+    /* របារសារ៉េទំហំអក្សរនីមួយៗ */
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #fcd34d;
+    }
+    .size-row input[type="range"] { flex: 1; accent-color: #fde047; }
+    .size-val { min-width: 34px; text-align: right; font-weight: 700; }
 
     .color-row {
       display: grid;
@@ -113,6 +133,8 @@
       padding: 14px;
       display: flex;
       justify-content: center;
+      position: sticky;
+      top: 16px;
     }
 
     /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2489.png */
@@ -204,14 +226,14 @@
     /* ចំណងជើងធំខាងលើ */
     #outTitle {
       top: 3.2%;
-      font-size: calc(clamp(16px, 3.6vw, 24px) * var(--text-scale));
+      font-size: calc(22px * var(--text-scale));
       line-height: 1.5;
     }
 
     /* ពាក្យបួងសួងក្រោមចំណងជើង */
     #outSubTitle {
       top: 10.6%;
-      font-size: calc(clamp(7.5px, 1.55vw, 10px) * var(--text-scale));
+      font-size: calc(9.5px * var(--text-scale));
       line-height: 1.75;
     }
 
@@ -220,7 +242,7 @@
       top: 47.4%;
       left: 29%;
       right: 29%;
-      font-size: calc(clamp(6.8px, 1.38vw, 8.8px) * var(--text-scale));
+      font-size: calc(8.5px * var(--text-scale));
       line-height: 1.6;
       color: #fef08a;
       white-space: nowrap;
@@ -231,16 +253,16 @@
     /* ឃ្លាឆ្នាំ ២០២៦ - ២០២៧ លើអក្សរ Happy New Year */
     #outYear {
       top: 52.8%;
-      font-size: calc(clamp(14px, 3.1vw, 21px) * var(--text-scale));
+      font-size: calc(20px * var(--text-scale));
       line-height: 1.5;
     }
 
     /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year */
     #outMessage {
       top: 64.5%;
-      left: 16%;
-      right: 16%;
-      font-size: calc(clamp(8.2px, 1.65vw, 10.8px) * var(--text-scale));
+      left: 14%;
+      right: 14%;
+      font-size: calc(10.5px * var(--text-scale));
       line-height: 1.75;
       color: #fef9c3;
     }
@@ -264,14 +286,14 @@
       width: 100%;
     }
     #outFooterWish {
-      font-size: calc(clamp(8.5px, 1.75vw, 11.2px) * var(--text-scale));
+      font-size: calc(11px * var(--text-scale));
       line-height: 1.6;
     }
     #outSenderName {
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
-      font-size: calc(clamp(12px, 2.3vw, 16px) * var(--text-scale));
+      font-size: calc(16px * var(--text-scale));
       color: #fde047;
       text-shadow: 0 2px 4px rgba(0,0,0,0.9);
       line-height: 1.3;
@@ -283,7 +305,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>សារលិខិតជូនពរ</h1>
-      <p>ទម្រង់អក្សរ ពណ៌ និងឃ្លាថ្មី (IMG_2489.png)</p>
+      <p>អាចកែប្រែអត្ថបទ និងទំហំអក្សរបានទាំងអស់ (IMG_2489.png)</p>
     </div>
     <button class="btn-download" onclick="downloadCard()">⬇ ទាញយករូបភាព PNG</button>
   </header>
@@ -302,18 +324,23 @@
       </div>
 
       <div class="control-group">
-        <label>សារ៉េទំហំអក្សរ (តូច ↔ ធំ)</label>
-        <input type="range" id="textScaleRange" min="0.7" max="1.3" step="0.05" value="1">
+        <label>សារ៉េទំហំអក្សររួម (ទាំងអស់)</label>
+        <div class="size-row">
+          <span>តូច</span>
+          <input type="range" id="textScaleRange" min="0.5" max="1.6" step="0.05" value="1">
+          <span class="size-val" id="valScale">100%</span>
+        </div>
       </div>
 
       <div class="control-group">
         <label>បញ្ចូលរូបថត (ចំស៊ុមមាសមូលកណ្តាល)</label>
         <input type="file" id="photoInput" accept="image/*">
+        <div class="size-row">
+          <span>ពង្រីករូប៖</span>
+          <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1">
+        </div>
       </div>
-      <div class="control-group">
-        <label>ពង្រីក / បង្រួមរូបថត</label>
-        <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1">
-      </div>
+
       <div class="control-group">
         <label>ប្តូរផ្ទាំងពុម្ព (បើចង់ប្តូររូបថ្មី)</label>
         <input type="file" id="bgInput" accept="image/*">
@@ -322,20 +349,44 @@
       <div class="control-group">
         <label>ចំណងជើងធំខាងលើ</label>
         <input type="text" id="inTitle" value="សួស្តីឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ">
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szTitle" min="10" max="40" step="0.5" value="22">
+          <span class="size-val" id="valTitle">22px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>ពាក្យបួងសួងក្រោមចំណងជើង</label>
         <textarea id="inSubTitle">សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ
 ជូនចំពោះលោកអ្នក និងក្រុមគ្រួសារ</textarea>
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szSubTitle" min="6" max="22" step="0.5" value="9.5">
+          <span class="size-val" id="valSubTitle">9.5px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>អក្សរក្នុងស្លាកមាស</label>
         <input type="text" id="inBadge" value="ជូនពរដោយសេចក្តីគោរព">
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szBadge" min="5" max="18" step="0.5" value="8.5">
+          <span class="size-val" id="valBadge">8.5px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>ឃ្លាឆ្នាំ (លើ Happy New Year)</label>
         <input type="text" id="inYear" value="ឆ្នាំ២០២៦ ឈាន ឆ្នាំ២០២៧">
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szYear" min="10" max="36" step="0.5" value="20">
+          <span class="size-val" id="valYear">20px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>ខ្លឹមសារសារជូនពរ (ក្រោម Happy New Year)</label>
         <textarea id="inMessage">សូមជូនពរឱ្យលោកអ្នក និងគ្រួសារ មានសុខភាពល្អ
@@ -343,14 +394,31 @@
 ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ
 សូមឱ្យឆ្នាំថ្មី ឆ្នាំ២០២៧ នាំមកនូវសេចក្តីសុខ
 សុភមង្គល និងវិបុលភាពជានិច្ច!</textarea>
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szMessage" min="6" max="22" step="0.5" value="10.5">
+          <span class="size-val" id="valMessage">10.5px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>ឃ្លាជូនពរខាងក្រោមផ្កាឈូក</label>
         <input type="text" id="inFooterWish" value="ដោយក្តីគោរព និងស្រឡាញ់">
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szFooterWish" min="6" max="22" step="0.5" value="11">
+          <span class="size-val" id="valFooterWish">11px</span>
+        </div>
       </div>
+
       <div class="control-group">
         <label>ឈ្មោះអ្នកជូនពរ</label>
         <input type="text" id="inSenderName" value="- Yan Sophanna -">
+        <div class="size-row">
+          <span>ទំហំ៖</span>
+          <input type="range" id="szSenderName" min="8" max="28" step="0.5" value="16">
+          <span class="size-val" id="valSenderName">16px</span>
+        </div>
       </div>
     </section>
 
@@ -389,22 +457,33 @@
       cardBg.style.filter = filterValue;
     }
 
+    // សារ៉េទំហំអក្សររួម
     document.getElementById('textScaleRange').addEventListener('input', e => {
-      cardCanvas.style.setProperty('--text-scale', e.target.value);
+      const val = e.target.value;
+      cardCanvas.style.setProperty('--text-scale', val);
+      document.getElementById('valScale').textContent = Math.round(val * 100) + '%';
     });
 
-    const bindLine = (inId, outId) => {
+    // ភ្ជាប់ប្រអប់វាយអក្សរ និងរបារសារ៉េទំហំដាច់ដោយឡែក
+    const bindLine = (inId, outId, szId, valId) => {
+      const outEl = document.getElementById(outId);
       document.getElementById(inId).addEventListener('input', e => {
-        document.getElementById(outId).innerHTML = e.target.value.replace(/\n/g, '<br>');
+        outEl.innerHTML = e.target.value.replace(/\n/g, '<br>');
+      });
+      document.getElementById(szId).addEventListener('input', e => {
+        const px = e.target.value;
+        outEl.style.fontSize = `calc(${px}px * var(--text-scale))`;
+        document.getElementById(valId).textContent = px + 'px';
       });
     };
-    bindLine('inTitle', 'outTitle');
-    bindLine('inSubTitle', 'outSubTitle');
-    bindLine('inBadge', 'outBadge');
-    bindLine('inYear', 'outYear');
-    bindLine('inMessage', 'outMessage');
-    bindLine('inFooterWish', 'outFooterWish');
-    bindLine('inSenderName', 'outSenderName');
+
+    bindLine('inTitle', 'outTitle', 'szTitle', 'valTitle');
+    bindLine('inSubTitle', 'outSubTitle', 'szSubTitle', 'valSubTitle');
+    bindLine('inBadge', 'outBadge', 'szBadge', 'valBadge');
+    bindLine('inYear', 'outYear', 'szYear', 'valYear');
+    bindLine('inMessage', 'outMessage', 'szMessage', 'valMessage');
+    bindLine('inFooterWish', 'outFooterWish', 'szFooterWish', 'valFooterWish');
+    bindLine('inSenderName', 'outSenderName', 'szSenderName', 'valSenderName');
 
     document.getElementById('bgInput').addEventListener('change', e => {
       const file = e.target.files[0];
