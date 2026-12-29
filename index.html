@@ -57,7 +57,7 @@
       width: 100%;
       max-width: 980px;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -72,32 +72,25 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 85vh;
-      overflow-y: auto;
+      gap: 14px;
     }
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(251, 191, 36, 0.2);
+      gap: 6px;
     }
-    .control-group:last-child { border-bottom: none; }
     label { font-size: 13px; color: #fde68a; font-weight: 700; }
-    input[type="text"], textarea {
+    input[type="text"] {
       width: 100%;
       background: #022c22;
       border: 1px solid #047857;
       color: #fef3c7;
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 9px 12px;
       font-family: 'Battambang', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
     }
-    textarea { resize: vertical; min-height: 58px; line-height: 1.5; }
 
-    /* របារសារ៉េទំហំអក្សរនីមួយៗ */
     .size-row {
       display: flex;
       align-items: center;
@@ -106,7 +99,6 @@
       color: #fcd34d;
     }
     .size-row input[type="range"] { flex: 1; accent-color: #fde047; }
-    .size-val { min-width: 34px; text-align: right; font-weight: 700; }
 
     .color-row {
       display: grid;
@@ -133,8 +125,6 @@
       padding: 14px;
       display: flex;
       justify-content: center;
-      position: sticky;
-      top: 16px;
       overflow-x: auto;
     }
 
@@ -146,7 +136,6 @@
       overflow: hidden;
       background: #064e3b;
       box-shadow: 0 20px 50px rgba(0,0,0,0.75);
-      --text-scale: 1;
     }
 
     .card-bg {
@@ -189,7 +178,7 @@
       font-weight: 700;
     }
 
-    /* ពុម្ពអក្សរមាស 3D — ប្រើ color & text-shadow ដើម្បីកុំឲ្យចេញរបារពណ៌លឿង */
+    /* ពុម្ពអក្សរមាស 3D */
     .gold-3d {
       position: absolute;
       left: 6%;
@@ -223,26 +212,25 @@
       pointer-events: none;
     }
 
-    /* ចំណងជើងធំខាងលើ */
+    /* ទំហំអក្សរថេរ — កំណត់ឲ្យស្អាតដូចរូបគំរូ */
     #outTitle {
       top: 3.4%;
-      font-size: calc(16px * var(--text-scale));
+      font-size: 16px;
       line-height: 1.5;
     }
 
-    /* ពាក្យបួងសួងក្រោមចំណងជើង */
     #outSubTitle {
       top: 10.6%;
-      font-size: calc(9.5px * var(--text-scale));
+      font-size: 9.5px;
       line-height: 1.75;
     }
 
-    /* ស្លាកមាសក្រោមស៊ុមរូបថត */
+    /* ស្លាកមាស — ឈ្មោះអ្នកទទួល */
     #outBadge {
       top: 47.4%;
       left: 29%;
       right: 29%;
-      font-size: calc(8.5px * var(--text-scale));
+      font-size: 8.5px;
       line-height: 1.6;
       color: #fef08a;
       white-space: nowrap;
@@ -250,22 +238,23 @@
       text-overflow: ellipsis;
     }
 
-    /* តួនាទី (លើ Happy New Year) — ដាក់ឲ្យរត់លើតែ ១ បន្ទាត់ស្មើ */
-    #outYear {
+    /* តួនាទី — រត់លើតែ ១ បន្ទាត់ស្មើ និងសារ៉េទំហំស្វ័យប្រវត្តិ */
+    #outRole {
       top: 53.2%;
-      font-size: calc(13px * var(--text-scale));
+      left: 6%;
+      right: 6%;
+      font-size: 13px;
       line-height: 1.4;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year — គម្លាតបន្ទាត់ណែនស្អាត */
+    /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year */
     #outMessage {
       top: 64.4%;
       left: 12%;
       right: 12%;
-      font-size: calc(8.2px * var(--text-scale));
+      font-size: 8.2px;
       line-height: 1.65;
       color: #fef9c3;
     }
@@ -283,19 +272,18 @@
       gap: 2px;
       pointer-events: none;
     }
-    .footer-area .gold-3d,
-    .footer-area .gold-plain {
+    .footer-area .gold-3d {
       position: static;
       width: 100%;
     }
     #outFooterWish {
-      font-size: calc(10px * var(--text-scale));
+      font-size: 10px;
       line-height: 1.6;
     }
     #outSenderName {
       font-family: 'Battambang', sans-serif;
       font-weight: 700;
-      font-size: calc(11px * var(--text-scale));
+      font-size: 11px;
       color: #fde047;
       text-shadow: 0 2px 4px rgba(0,0,0,0.9);
       line-height: 1.4;
@@ -307,7 +295,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>សារលិខិតជូនពរ ចូលឆ្នាំសកល ២០២៧</h1>
-      <p>អាចកែប្រែអត្ថបទ និងទំហំអក្សរបានទាំងអស់ (IMG_2489.png)</p>
+      <p>គ្រាន់តែបញ្ចូលរូបថត ឈ្មោះ និងតួនាទី — រួចទាញយកភ្លាម</p>
     </div>
     <button class="btn-download" onclick="downloadCard()">⬇ ទាញយករូបភាព PNG</button>
   </header>
@@ -326,16 +314,7 @@
       </div>
 
       <div class="control-group">
-        <label>សារ៉េទំហំអក្សររួម (ទាំងអស់)</label>
-        <div class="size-row">
-          <span>តូច</span>
-          <input type="range" id="textScaleRange" min="0.5" max="1.6" step="0.05" value="1">
-          <span class="size-val" id="valScale">100%</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>បញ្ចូលរូបថត (ចំស៊ុមមាសមូលកណ្តាល)</label>
+        <label>១. បញ្ចូលរូបថត (ចំស៊ុមមាសមូលកណ្តាល)</label>
         <input type="file" id="photoInput" accept="image/*">
         <div class="size-row">
           <span>ពង្រីករូប៖</span>
@@ -344,83 +323,18 @@
       </div>
 
       <div class="control-group">
+        <label>២. ឈ្មោះអ្នកទទួល (ក្នុងស្លាកមាស)</label>
+        <input type="text" id="inBadge" value="លោក តុល រ៉េត" placeholder="វាយឈ្មោះ...">
+      </div>
+
+      <div class="control-group">
+        <label>៣. តួនាទី (លើអក្សរ Happy New Year)</label>
+        <input type="text" id="inRole" value="ប្រធានទទួលបន្ទុកដែនព្រៃឡង់" placeholder="វាយតួនាទី...">
+      </div>
+
+      <div class="control-group">
         <label>ប្តូរផ្ទាំងពុម្ព (បើចង់ប្តូររូបថ្មី)</label>
         <input type="file" id="bgInput" accept="image/*">
-      </div>
-
-      <div class="control-group">
-        <label>ចំណងជើងធំខាងលើ</label>
-        <input type="text" id="inTitle" value="សួស្តីឆ្នាំថ្មី ចូលឆ្នាំសកល ២០២៧">
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szTitle" min="10" max="40" step="0.5" value="16">
-          <span class="size-val" id="valTitle">16px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>ពាក្យបួងសួងក្រោមចំណងជើង</label>
-        <textarea id="inSubTitle">សូមប្រោសប្រទានពរជ័យ បវរសួស្តី សិរីមង្គល វិបុលសុខ
-ក្នុងឱកាសបុណ្យចូលឆ្នាំសកល ២០២៧</textarea>
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szSubTitle" min="6" max="22" step="0.5" value="9.5">
-          <span class="size-val" id="valSubTitle">9.5px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>អក្សរក្នុងស្លាកមាស</label>
-        <input type="text" id="inBadge" value="លោក តុល រ៉េត">
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szBadge" min="5" max="18" step="0.5" value="8.5">
-          <span class="size-val" id="valBadge">8.5px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>តួនាទី (លើ Happy New Year)</label>
-        <input type="text" id="inYear" value="ប្រធានទទួលបន្ទុកដែនព្រៃឡង់">
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szYear" min="7" max="24" step="0.5" value="13">
-          <span class="size-val" id="valYear">13px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>ខ្លឹមសារសារជូនពរ (ក្រោម Happy New Year)</label>
-        <textarea id="inMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និង
-ក្រុមគ្រួសារមានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា
-ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ
-សូមឱ្យឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ នាំមកនូវសេចក្តីសុខ
-សុភមង្គល និងវិបុលភាពជានិច្ចនិរន្តរ៍!</textarea>
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szMessage" min="6" max="22" step="0.5" value="8.2">
-          <span class="size-val" id="valMessage">8.2px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>ឃ្លាជូនពរខាងក្រោមផ្កាឈូក</label>
-        <input type="text" id="inFooterWish" value="ដោយក្តីគោរព និងស្រឡាញ់">
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szFooterWish" min="6" max="22" step="0.5" value="10">
-          <span class="size-val" id="valFooterWish">10px</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>ឈ្មោះអ្នកជូនពរ</label>
-        <input type="text" id="inSenderName" value="- មន្ត្រីឧទ្យានុរក្ស ដែនព្រៃឡង់ -">
-        <div class="size-row">
-          <span>ទំហំ៖</span>
-          <input type="range" id="szSenderName" min="8" max="28" step="0.5" value="11">
-          <span class="size-val" id="valSenderName">11px</span>
-        </div>
       </div>
     </section>
 
@@ -437,7 +351,7 @@
         </div>
 
         <div class="gold-plain" id="outBadge">លោក តុល រ៉េត</div>
-        <div class="gold-3d" id="outYear">ប្រធានទទួលបន្ទុកដែនព្រៃឡង់</div>
+        <div class="gold-3d" id="outRole">ប្រធានទទួលបន្ទុកដែនព្រៃឡង់</div>
 
         <div class="gold-plain" id="outMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និង<br>ក្រុមគ្រួសារមានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា<br>ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ<br>សូមឱ្យឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ នាំមកនូវសេចក្តីសុខ<br>សុភមង្គល និងវិបុលភាពជានិច្ចនិរន្តរ៍!</div>
 
@@ -459,33 +373,34 @@
       cardBg.style.filter = filterValue;
     }
 
-    // សារ៉េទំហំអក្សររួម
-    document.getElementById('textScaleRange').addEventListener('input', e => {
-      const val = e.target.value;
-      cardCanvas.style.setProperty('--text-scale', val);
-      document.getElementById('valScale').textContent = Math.round(val * 100) + '%';
+    // បង្រួមទំហំអក្សរស្វ័យប្រវត្តិ បើឈ្មោះ ឬតួនាទីវែងជាងទទឹងប័ណ្ណ
+    function autoFitText(el, maxSize, minSize) {
+      let size = maxSize;
+      el.style.fontSize = size + 'px';
+      while (el.scrollWidth > el.clientWidth && size > minSize) {
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+      }
+    }
+
+    const inBadge = document.getElementById('inBadge');
+    const outBadge = document.getElementById('outBadge');
+    inBadge.addEventListener('input', e => {
+      outBadge.textContent = e.target.value;
+      autoFitText(outBadge, 8.5, 5.5);
     });
 
-    // ភ្ជាប់ប្រអប់វាយអក្សរ និងរបារសារ៉េទំហំដាច់ដោយឡែក
-    const bindLine = (inId, outId, szId, valId) => {
-      const outEl = document.getElementById(outId);
-      document.getElementById(inId).addEventListener('input', e => {
-        outEl.innerHTML = e.target.value.replace(/\n/g, '<br>');
-      });
-      document.getElementById(szId).addEventListener('input', e => {
-        const px = e.target.value;
-        outEl.style.fontSize = `calc(${px}px * var(--text-scale))`;
-        document.getElementById(valId).textContent = px + 'px';
-      });
-    };
+    const inRole = document.getElementById('inRole');
+    const outRole = document.getElementById('outRole');
+    inRole.addEventListener('input', e => {
+      outRole.textContent = e.target.value;
+      autoFitText(outRole, 13, 6.5);
+    });
 
-    bindLine('inTitle', 'outTitle', 'szTitle', 'valTitle');
-    bindLine('inSubTitle', 'outSubTitle', 'szSubTitle', 'valSubTitle');
-    bindLine('inBadge', 'outBadge', 'szBadge', 'valBadge');
-    bindLine('inYear', 'outYear', 'szYear', 'valYear');
-    bindLine('inMessage', 'outMessage', 'szMessage', 'valMessage');
-    bindLine('inFooterWish', 'outFooterWish', 'szFooterWish', 'valFooterWish');
-    bindLine('inSenderName', 'outSenderName', 'szSenderName', 'valSenderName');
+    window.addEventListener('resize', () => {
+      autoFitText(outBadge, 8.5, 5.5);
+      autoFitText(outRole, 13, 6.5);
+    });
 
     document.getElementById('bgInput').addEventListener('change', e => {
       const file = e.target.files[0];
