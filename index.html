@@ -250,20 +250,23 @@
       text-overflow: ellipsis;
     }
 
-    /* តួនាទី (លើ Happy New Year) */
+    /* តួនាទី (លើ Happy New Year) — ដាក់ឲ្យរត់លើតែ ១ បន្ទាត់ស្មើ */
     #outYear {
-      top: 52.8%;
-      font-size: calc(14px * var(--text-scale));
-      line-height: 1.5;
+      top: 53.2%;
+      font-size: calc(13px * var(--text-scale));
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year */
+    /* ឃ្លាជូនពរធំខាងក្រោម Happy New Year — គម្លាតបន្ទាត់ណែនស្អាត */
     #outMessage {
-      top: 64.5%;
-      left: 14%;
-      right: 14%;
-      font-size: calc(8.8px * var(--text-scale));
-      line-height: 1.75;
+      top: 64.4%;
+      left: 12%;
+      right: 12%;
+      font-size: calc(8.2px * var(--text-scale));
+      line-height: 1.65;
       color: #fef9c3;
     }
 
@@ -381,22 +384,22 @@
         <input type="text" id="inYear" value="ប្រធានទទួលបន្ទុកដែនព្រៃឡង់">
         <div class="size-row">
           <span>ទំហំ៖</span>
-          <input type="range" id="szYear" min="10" max="36" step="0.5" value="14">
-          <span class="size-val" id="valYear">14px</span>
+          <input type="range" id="szYear" min="7" max="24" step="0.5" value="13">
+          <span class="size-val" id="valYear">13px</span>
         </div>
       </div>
 
       <div class="control-group">
         <label>ខ្លឹមសារសារជូនពរ (ក្រោម Happy New Year)</label>
-        <textarea id="inMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និងក្រុមគ្រួសារ
-មានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា
+        <textarea id="inMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និង
+ក្រុមគ្រួសារមានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា
 ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ
 សូមឱ្យឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ នាំមកនូវសេចក្តីសុខ
 សុភមង្គល និងវិបុលភាពជានិច្ចនិរន្តរ៍!</textarea>
         <div class="size-row">
           <span>ទំហំ៖</span>
-          <input type="range" id="szMessage" min="6" max="22" step="0.5" value="8.8">
-          <span class="size-val" id="valMessage">8.8px</span>
+          <input type="range" id="szMessage" min="6" max="22" step="0.5" value="8.2">
+          <span class="size-val" id="valMessage">8.2px</span>
         </div>
       </div>
 
@@ -436,7 +439,7 @@
         <div class="gold-plain" id="outBadge">លោក តុល រ៉េត</div>
         <div class="gold-3d" id="outYear">ប្រធានទទួលបន្ទុកដែនព្រៃឡង់</div>
 
-        <div class="gold-plain" id="outMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និងក្រុមគ្រួសារ<br>មានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា<br>ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ<br>សូមឱ្យឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ នាំមកនូវសេចក្តីសុខ<br>សុភមង្គល និងវិបុលភាពជានិច្ចនិរន្តរ៍!</div>
+        <div class="gold-plain" id="outMessage">ក្នុងឱកាសចូលឆ្នាំសកល ២០២៧ សូមជូនពរឱ្យលោកប្រធាន និង<br>ក្រុមគ្រួសារមានសុខភាពល្អបរិបូរណ៍ សំណាងល្អគ្រប់ពេលវេលា<br>ជោគជ័យក្នុងការងារ និងជីវិតគ្រួសារ<br>សូមឱ្យឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ នាំមកនូវសេចក្តីសុខ<br>សុភមង្គល និងវិបុលភាពជានិច្ចនិរន្តរ៍!</div>
 
         <div class="footer-area">
           <div class="gold-3d" id="outFooterWish">ដោយក្តីគោរព និងស្រឡាញ់</div>
