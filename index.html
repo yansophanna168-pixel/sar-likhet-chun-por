@@ -138,7 +138,7 @@
       overflow-x: auto;
     }
 
-    /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2489.png — កំណត់ទំហំថេរ 540px & height: auto */
+    /* ផ្ទាំងប័ណ្ណប្រើរូប IMG_2489.png */
     .card-canvas {
       width: 540px;
       max-width: 100%;
@@ -158,7 +158,7 @@
       transition: filter 0.25s ease;
     }
 
-    /* ប្រអប់ដាក់រូបថត — កែមកប្រើ left: 35.6% ដើម្បីកុំឲ្យរំកិលពេលទាញយក */
+    /* ប្រអប់ដាក់រូបថត — រាងមូលចំកណ្តាលឥតរំកិល */
     .photo-slot {
       position: absolute;
       top: 20.5%;
@@ -543,16 +543,10 @@
 
       try {
         const canvas = await html2canvas(cardCanvas, {
-          scale: 3,
+          scale: 4,
           useCORS: true,
           allowTaint: true,
-          backgroundColor: '#064e3b',
-          windowWidth: 1024,
-          onclone: (clonedDoc) => {
-            const clonedCard = clonedDoc.getElementById('cardCanvas');
-            clonedCard.style.width = '540px';
-            clonedCard.style.maxWidth = 'none';
-          }
+          backgroundColor: '#064e3b'
         });
         const link = document.createElement('a');
         link.download = 'sar-likhet-chun-por-2027.png';
